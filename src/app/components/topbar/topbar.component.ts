@@ -1,0 +1,2 @@
+import { Component, ViewEncapsulation, inject, signal } from '@angular/core'; import { Router, RouterModule } from '@angular/router'; import { AuthService } from '../../services/auth.service';
+@Component({selector:'app-topbar',standalone:true,imports:[RouterModule],templateUrl:'./topbar.component.html',encapsulation:ViewEncapsulation.None}) export class TopbarComponent { auth=inject(AuthService); private router=inject(Router); confirmLogout=signal(false); logout(){this.auth.logout();this.router.navigate(['/login']);} }
