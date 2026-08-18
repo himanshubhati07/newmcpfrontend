@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gen_f09c5efcf1ef
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    volumes:
+      - gym_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myuser -d gen_f09c5efcf1ef"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build: .
+    ports:
+      - "35459:35459"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/gen_f09c5efcf1ef
+      SPRING_DATASOURCE_USERNAME: myuser
+      SPRING_DATASOURCE_PASSWORD: mypassword
+      JWT_SECRET: change-this-production-secret-at-least-32-bytes
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  gym_db:
