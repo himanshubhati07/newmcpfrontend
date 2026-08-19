@@ -1,0 +1,3 @@
+package com.example.app.security;
+import com.example.app.repository.UserAccountRepository; import org.springframework.security.core.userdetails.*; import org.springframework.stereotype.Service;
+@Service public class UserDetailsServiceImpl implements UserDetailsService { private final UserAccountRepository users; public UserDetailsServiceImpl(UserAccountRepository u){users=u;} public UserDetails loadUserByUsername(String name){var u=users.findByUsername(name).orElseThrow(()->new UsernameNotFoundException("User not found"));return User.withUsername(u.getUsername()).password(u.getPassword()).authorities("USER").build();} }
