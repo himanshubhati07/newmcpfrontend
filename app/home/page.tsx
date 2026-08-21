@@ -11,6 +11,8 @@ const categories = [
   { label: "Animals", emoji: "🦁", tone: "bg-secondary", href: "/activities?category=animals" },
   { label: "Shapes", emoji: "⭐", tone: "bg-primary", href: "/activities?category=shapes" },
   { label: "Numbers", emoji: "🔢", tone: "bg-grass", href: "/activities?category=numbers" },
+  { label: "Letters", emoji: "🔤", tone: "bg-primary-deep", href: "/activities?category=letters" },
+  { label: "Matching", emoji: "🧩", tone: "bg-muted", href: "/activities?category=matching" },
 ];
 
 export default function HomePage() {

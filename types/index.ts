@@ -1,4 +1,4 @@
-export type ActivityCategory = "colors" | "animals" | "shapes" | "numbers";
+export type ActivityCategory = "colors" | "animals" | "shapes" | "numbers" | "letters" | "matching";
 
 export interface Game {
   id: string;

@@ -14,7 +14,7 @@ export default function ActivitiesPage() {
   useEffect(() => {
     getAll().then(setGames);
     const category = new URLSearchParams(window.location.search).get("category");
-    if (category === "colors" || category === "animals" || category === "shapes" || category === "numbers") {
+    if (category === "colors" || category === "animals" || category === "shapes" || category === "numbers" || category === "letters" || category === "matching") {
       setSelectedCategory(category);
     }
   }, []);
